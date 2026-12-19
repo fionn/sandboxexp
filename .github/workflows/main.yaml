@@ -1,0 +1,37 @@
+name: CI
+
+on: [push]
+
+permissions:
+  contents: read
+
+jobs:
+
+  build:
+
+    strategy:
+      matrix:
+        os:
+          - name: Darwin
+            runner: xcode-27
+
+    name: Build on ${{ matrix.os.name }}
+    runs-on: ${{ matrix.os.runner }}
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Build
+        run: go build .
+
+      - name: Smoke test
+        run: ./sandboxexp
