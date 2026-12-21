@@ -5,14 +5,14 @@ import (
 	"fmt"
 	"os"
 
-	sandboxCgo "github.com/fionn/sandboxexp/darwin/cgo"
+	"github.com/fionn/sandboxexp/darwin/cgo"
 )
 
 //go:embed profile.scm
 var profile string
 
 func main() {
-	err := sandboxCgo.Init(profile, 0)
+	err := sandbox.Init(profile, 0)
 	if err != nil {
 		panic(err)
 	}
