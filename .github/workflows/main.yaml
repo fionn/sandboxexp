@@ -31,7 +31,7 @@ jobs:
           go-version-file: go.mod
 
       - name: Build
-        run: go build .
+        run: go build cmd/cgo/main.go
 
       - name: Smoke test
-        run: ./sandboxexp
+        run: ./main
