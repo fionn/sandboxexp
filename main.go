@@ -8,7 +8,7 @@ import (
 	"github.com/fionn/sandboxexp/darwin/cgo"
 )
 
-//go:embed profile.scm
+//go:embed profile.sb
 var profile string
 
 func main() {
@@ -17,7 +17,7 @@ func main() {
 		panic(err)
 	}
 
-	_, err = os.Open("profile.scm")
+	_, err = os.Open("profile.sb")
 	if err == nil {
 		panic("expected to be denied to read the file")
 	}
