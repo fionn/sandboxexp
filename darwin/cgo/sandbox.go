@@ -13,9 +13,9 @@ import (
 	"unsafe"
 )
 
-// SandboxInit places the current process into a sandbox(7). It does so by
+// Init places the current process into a sandbox(7). It does so by
 // wrapping sandbox_init(3) and therefore requires cgo.
-func SandboxInit(profile string, flags int) error {
+func Init(profile string, flags int) error {
 	cProfile := C.CString(profile)
 	defer C.free(unsafe.Pointer(cProfile))
 

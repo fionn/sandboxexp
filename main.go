@@ -12,7 +12,7 @@ import (
 var profile string
 
 func main() {
-	err := sandboxCgo.SandboxInit(profile, 0)
+	err := sandboxCgo.Init(profile, 0)
 	if err != nil {
 		panic(err)
 	}
